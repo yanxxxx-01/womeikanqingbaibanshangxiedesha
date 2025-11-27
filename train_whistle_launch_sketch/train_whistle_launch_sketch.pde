@@ -2,31 +2,38 @@
 
 //import the sound library
 import processing.sound.*;
+float timerValue = 0;
+float timerLength = 10;
 
 Train train;
 
 //declare a SoundFile
 SoundFile whistle;
+SoundFile pling;
 
 void setup() {
   size(400, 400);
   //load the sound effect from the data folder
-  whistle = new SoundFile(this,"train-whistle.wav");
-
+  whistle = new SoundFile(this, "train-whistle.wav");
+  pling = new SoundFile(this, "pling.wav");
   train = new Train(random(100, 300), random(0.5, 2));
 }
 
 void draw() {
-  background(255);
+  timerValue +=1;
+  if (timerValue > timerLength) {
+    timerValue = 0;
+    background(random(255), random(255), random(255));
+    pling.play();
+  }
 
   train.update();
 }
 
-void keyPressed(){
- //press space to toot the horn! But don't allow it to keep starting
- if (key == ' '){
-   
-   whistle.play();
-   
- }
+void keyPressed() {
+  //press space to toot the horn! But don't allow it to keep starting
+  if (key == ' ') {
+
+    whistle.play();
+  }
 }
